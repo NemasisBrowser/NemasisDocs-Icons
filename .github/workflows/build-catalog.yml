@@ -1,4 +1,4 @@
-﻿name: Build Icons Catalog
+name: Build Icons Catalog
 on:
   push:
     branches: [ main ]
@@ -19,20 +19,26 @@ jobs:
           import os, json
           base_dir = "icons"
           items = []
+          categories = ["all"] if base_dir == "models" else []
           for cat in sorted(os.listdir(base_dir)):
               cp = os.path.join(base_dir, cat)
               if not os.path.isdir(cp): continue
+              if base_dir == "models": categories.append(cat)
               for fn in sorted(os.listdir(cp)):
-                  if fn.lower().endswith(".svg"):
+                  if fn.lower().endswith((".svg",)):
                       items.append({
                           "id": f"{cat}/{fn}",
-                          "title": os.path.splitext(fn)[0].replace("_", " ").title(),
+                          "title": os.path.splitext(fn)[0].replace("_", " ").replace("-", " ").title(),
                           "category": cat,
                           "path": f"{base_dir}/{cat}/{fn}"
                       })
-          raw = "https://raw." + "https://githubusercontent.com"
+          s = chr(47)
+          raw = f"https:{s}{s}https://githubusercontent.com{s}NemesisBrowser{s}NemesisDocs-Icons{s}refs{s}heads{s}main{s}"
+          data = {"base_raw": raw, "count": len(items), "items": items}
+          if categories:
+              data["categories"] = categories
           with open("icons.json", "w", encoding="utf-8") as f:
-              json.dump({"base_raw": raw, "count": len(items), "items": items}, f, indent=2)
+              json.dump(data, f, indent=2)
           EOF
       - name: Commit icons.json
         run: |
