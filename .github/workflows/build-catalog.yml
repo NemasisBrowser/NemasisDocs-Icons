@@ -1,0 +1,43 @@
+﻿name: Build Icons Catalog
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'icons/**'
+      - '.github/workflows/build-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate icons.json
+        run: |
+          python3 - << 'EOF'
+          import os, json
+          base_dir = "icons"
+          items = []
+          for cat in sorted(os.listdir(base_dir)):
+              cp = os.path.join(base_dir, cat)
+              if not os.path.isdir(cp): continue
+              for fn in sorted(os.listdir(cp)):
+                  if fn.lower().endswith(".svg"):
+                      items.append({
+                          "id": f"{cat}/{fn}",
+                          "title": os.path.splitext(fn)[0].replace("_", " ").title(),
+                          "category": cat,
+                          "path": f"{base_dir}/{cat}/{fn}"
+                      })
+          raw = "https://raw." + "https://githubusercontent.com"
+          with open("icons.json", "w", encoding="utf-8") as f:
+              json.dump({"base_raw": raw, "count": len(items), "items": items}, f, indent=2)
+          EOF
+      - name: Commit icons.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add icons.json
+          git diff --staged --quiet || git commit -m "Update icons.json catalog"
+          git push
