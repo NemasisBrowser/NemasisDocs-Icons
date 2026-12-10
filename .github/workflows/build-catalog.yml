@@ -1,4 +1,4 @@
-name: Build Icons Catalog
+﻿name: Build Icons Catalog
 on:
   push:
     branches: [ main ]
