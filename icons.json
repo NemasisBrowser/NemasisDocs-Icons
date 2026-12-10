@@ -1,0 +1,78 @@
+{
+  "base_raw": "https://https://githubusercontent.com/NemesisBrowser/NemesisDocs-Icons/refs/heads/main/",
+  "count": 12,
+  "items": [
+    {
+      "id": "arrows/arrow_right.svg",
+      "title": "Arrow Right",
+      "category": "arrows",
+      "path": "icons/arrows/arrow_right.svg"
+    },
+    {
+      "id": "brand/globe_network.svg",
+      "title": "Globe Network",
+      "category": "brand",
+      "path": "icons/brand/globe_network.svg"
+    },
+    {
+      "id": "design/pen_nib.svg",
+      "title": "Pen Nib",
+      "category": "design",
+      "path": "icons/design/pen_nib.svg"
+    },
+    {
+      "id": "devices/laptop.svg",
+      "title": "Laptop",
+      "category": "devices",
+      "path": "icons/devices/laptop.svg"
+    },
+    {
+      "id": "devices/smartphone.svg",
+      "title": "Smartphone",
+      "category": "devices",
+      "path": "icons/devices/smartphone.svg"
+    },
+    {
+      "id": "document/file_text.svg",
+      "title": "File Text",
+      "category": "document",
+      "path": "icons/document/file_text.svg"
+    },
+    {
+      "id": "e_commerce/shopping_cart.svg",
+      "title": "Shopping Cart",
+      "category": "e_commerce",
+      "path": "icons/e_commerce/shopping_cart.svg"
+    },
+    {
+      "id": "letters/mail_envelope.svg",
+      "title": "Mail Envelope",
+      "category": "letters",
+      "path": "icons/letters/mail_envelope.svg"
+    },
+    {
+      "id": "map/map_pin.svg",
+      "title": "Map Pin",
+      "category": "map",
+      "path": "icons/map/map_pin.svg"
+    },
+    {
+      "id": "system/search.svg",
+      "title": "Search",
+      "category": "system",
+      "path": "icons/system/search.svg"
+    },
+    {
+      "id": "system/settings_gear.svg",
+      "title": "Settings Gear",
+      "category": "system",
+      "path": "icons/system/settings_gear.svg"
+    },
+    {
+      "id": "text/align_left.svg",
+      "title": "Align Left",
+      "category": "text",
+      "path": "icons/text/align_left.svg"
+    }
+  ]
+}
